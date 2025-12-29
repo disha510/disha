@@ -1,0 +1,119 @@
+/* SECTION */
+.timeline-section {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 0 0 60px;
+}
+
+/* PIN */
+.timeline-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+}
+
+/* TITLE */
+.timeline-title {
+  color: #ff2800;
+  font-size: 3rem;
+  letter-spacing: 0.25em;
+  margin: 0 0 18px 8vw;
+  text-shadow: 0 0 30px rgba(255,40,0,0.9);
+}
+
+/* SCROLL WRAPPER */
+.timeline-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 20px 0;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.timeline-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* TRACK */
+.timeline-track {
+  display: flex;
+  gap: 80px;
+  padding: 0 8vw;
+  overflow: visible;
+}
+
+/* CARD */
+.timeline-card {
+  min-width: 420px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  padding: 26px;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px rgba(255,40,0,0.35);
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  transition: box-shadow 0.35s ease;
+}
+
+/* GLOW TRAIL */
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 28px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255,40,0,0.4),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.timeline-card:hover::after {
+  opacity: 1;
+}
+
+.timeline-card:hover {
+  z-index: 10;
+  box-shadow: 0 0 80px rgba(255,40,0,0.9);
+}
+
+/* IMAGE */
+.timeline-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+/* TEXT */
+.timeline-card h3 {
+  color: #ff2800;
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+
+.timeline-card h4 {
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.timeline-card ul {
+  padding-left: 18px;
+  color: var(--text-secondary);
+}
+
+.timeline-card li {
+  margin-bottom: 6px;
+  line-height: 1.6;
+}
+

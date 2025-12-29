@@ -1,0 +1,60 @@
+.fan-section {
+  padding: 6rem 6vw;
+  text-align: center;
+  background: var(--bg-primary);
+}
+
+.fan-title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+}
+
+/* Social links */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: #00aaff;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.1);
+}
+
+/* Fan form */
+.fan-form {
+  max-width: 500px;
+  margin: auto;
+}
+
+.fan-form textarea {
+  width: 100%;
+  height: 120px;
+  padding: 1rem;
+  border-radius: 12px;
+  border: none;
+  resize: none;
+  margin-bottom: 1rem;
+}
+
+.fan-form button {
+  padding: 0.7rem 2rem;
+  border-radius: 20px;
+  border: none;
+  background: #00aaff;
+  color: black;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.fan-form button:hover {
+  transform: scale(1.05);
+}

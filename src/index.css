@@ -1,0 +1,457 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+
+/* GLOBAL */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { width: 100%; min-height: 100%; font-family: "Bebas Neue", sans-serif; background: black; overflow-x: hidden; scroll-behavior: smooth; }
+
+/* HERO CONTAINER */
+.hero-container {
+  position: relative;
+  height: 100vh; /* full viewport height */
+  width: 100%;
+}
+  .hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+/* ---------- OVERLAY (LIGHT) ---------- */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* ---------- CENTER CONTENT ---------- */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* FERRARI SHIMMER TEXT */
+.glow-text {
+  font-size: 10rem;
+  line-height: 0.9;
+  letter-spacing: 0.25em;
+  background: linear-gradient(120deg, #ff2800, #ff4d2d, #ffffff, #ff4d2d, #ff2800);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+  text-shadow: 0 0 30px rgba(255,40,0,0.6), 0 0 60px rgba(255,40,0,0.4);
+}
+
+/* LETTER GLOW */
+.glow-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: glowIn 0.6s ease forwards;
+}
+
+@keyframes glowIn {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* SHIMMER ANIMATION */
+@keyframes shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+/* DROP-IN ANIMATION */
+.drop-in {
+  animation: drop 1.2s ease-out forwards;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-120px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* QUOTE TEXT */
+.quote-text { margin-top: 1.5rem; color: white; font-size: 1.5rem; }
+.hero-quote {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+  color: white;
+  z-index: 2;
+}
+
+.hero-click {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.15em;
+  z-index: 2;
+}
+
+.quote-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: quoteFade 0.4s forwards;
+}
+
+@keyframes quoteFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ENABLE SOUND */
+.enable-sound {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.15em;
+}
+.bio-section {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+}
+
+.ferrari-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ferrari-line {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,40,0,0),
+    #ff2800,
+    rgba(255,40,0,0)
+  );
+  animation: scrollLine 1.6s infinite;
+  box-shadow: 0 0 12px rgba(255,40,0,0.8);
+}
+
+.ferrari-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #ff2800;
+  animation: scrollDot 1.6s infinite;
+}
+
+@keyframes scrollLine {
+  0% { opacity: 0; transform: translateY(-6px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes scrollDot {
+  0% { opacity: 0; transform: translateY(-6px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+.ferrari-scroll-text {
+  position: absolute;
+  bottom: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  letter-spacing: 0.45em;
+  color: #ff2800;
+  z-index: 5;
+  font-family: "Bebas Neue", sans-serif;
+  text-shadow: 0 0 10px rgba(255,40,0,0.8);
+  animation: scrollText 1.6s infinite;
+}
+
+@keyframes scrollText {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(8px); }
+}
+
+
+/* PAGE SPACER (allows scrolling to next section) */
+.page-spacer { height: 100vh; }
+
+/* Ferrari stat card hover glow */
+.stat-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow:
+    0 0 25px rgba(255, 40, 0, 0.6),
+    0 0 60px rgba(255, 40, 0, 0.35);
+}
+
+/* Ferrari divider line */
+.ferrari-divider {
+  width: 100%;
+  max-width: 900px;
+  height: 2px;
+  margin: 80px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff2800,
+    transparent
+  );
+  box-shadow: 0 0 20px rgba(255, 40, 0, 0.6);
+}
+
+/* ===== Glass Morphism Table ===== */
+
+.glass-table {
+  max-width: 1000px;
+  margin-top: 80px;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.glass-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 22px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+.glass-row:last-child {
+  border-bottom: none;
+}
+
+.glass-row:hover {
+  background: rgba(255, 40, 0, 0.12);
+  box-shadow: inset 0 0 20px rgba(255, 40, 0, 0.35);
+}
+
+.glass-key {
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+.glass-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ff2800;
+}
+
+/* ===============================
+   INTERACTIVE GLASS TABLE UPGRADE
+================================ */
+
+.glass-table {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated red glow sweep */
+.glass-table::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 40, 0, 0.15),
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: glassSweep 6s infinite;
+  pointer-events: none;
+}
+
+@keyframes glassSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  40% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Divider glow animation */
+.glass-row {
+  position: relative;
+}
+
+.glass-row::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  bottom: 0;
+  width: 90%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 40, 0, 0.6),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-row:hover::after {
+  opacity: 1;
+}
+
+/* Hover lift + glow */
+.glass-row:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 25px rgba(255, 40, 0, 0.35),
+    0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Cursor feedback */
+.glass-row {
+  cursor: pointer;
+}
+
+/* Value pulse on hover */
+.glass-row:hover .glass-value {
+  text-shadow:
+    0 0 12px rgba(255, 40, 0, 0.8),
+    0 0 24px rgba(255, 40, 0, 0.5);
+}
+
+/* ================================
+   BIO – GLASS STAT TILES (SAFE)
+================================ */
+
+/* Container */
+.glass-tiles {
+  margin-top: 60px;
+  width: 100%;
+}
+
+/* Wrapper for spacing */
+.glass-tile-wrapper {
+  margin-bottom: 26px;
+}
+
+/* Glass tile */
+.glass-tile {
+  padding: 28px 36px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: 
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Hover effect */
+.glass-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 40, 0, 0.9);
+  box-shadow:
+    0 0 30px rgba(255, 40, 0, 0.45),
+    inset 0 0 18px rgba(255, 40, 0, 0.15);
+}
+
+/* Left label */
+.glass-key {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Right value */
+.glass-value {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ff2800;
+
+  text-shadow:
+    0 0 8px rgba(255, 40, 0, 0.7),
+    0 0 18px rgba(255, 40, 0, 0.45);
+}
+
+/* Ferrari divider between tiles */
+.ferrari-divider {
+  height: 2px;
+  width: 100%;
+  margin: 18px 0;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    #ff2800,
+    transparent
+  );
+
+  box-shadow: 0 0 10px rgba(255, 40, 0, 0.8);
+  opacity: 0.6;
+}
+
+
+/* ===== THEME VARIABLES ===== */
+body.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  --accent: #ff2800; /* Ferrari red */
+}
+
+body.light {
+  --bg-primary: #f7f7f7;
+  --bg-secondary: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --accent: #d40000;
+}
+
+/* Apply globally */
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.4s ease, color 0.4s ease;
+}
